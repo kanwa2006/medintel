@@ -1,5 +1,6 @@
 import streamlit as st
 import pandas as pd
+from pathlib import Path
 
 from modules import (
     ocr_report_parser as ocr,
@@ -103,4 +104,6 @@ st.sidebar.warning(
     "Consult a licensed physician for any healthcare concerns."
 )
 st.sidebar.markdown("---")
-st.sidebar.image("assets/architecture_diagram.png", use_container_width=True)
+image_path = Path(__file__).parent / "assets" / "architecture_diagram.png"
+if image_path.exists():
+    st.sidebar.image(str(image_path), use_container_width=True)
