@@ -1,1 +1,0 @@
-# MedIntel - Medical Intelligence App

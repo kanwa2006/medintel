@@ -5,3 +5,7 @@ __pycache__/
 .venv/
 .venv.zip
 health_data.db
+
+# Exclude Streamlit auth credentials and password hashes
+.streamlit/config.yaml
+medintel/.streamlit/config.yaml

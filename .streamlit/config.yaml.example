@@ -1,0 +1,14 @@
+credentials:
+  usernames:
+    admin:
+      email: admin@example.com
+      name: Admin User
+      # Default bcrypt hash of the password "admin"
+      password: "$2b$12$v3JgsAXpdb4ZIIxZPkklR.xHmRfYxlgZnhpVjx9rYEUyfjjauoRKm"
+      role: admin
+cookie:
+  expiry_days: 7
+  key: medintel_session_key
+  name: medintel_session_cookie
+preauthorized:
+  emails: []

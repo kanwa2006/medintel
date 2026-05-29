@@ -76,12 +76,12 @@ elif choice == "📈 Daily Tracker":
     sleep  = c3.slider("Sleep (h)", 0.0, 12.0, 7.0)
 
     if st.button("Save entry"):
-        tracker.save_entry(weight, steps, sleep)
+        tracker.save_entry(username, weight, steps, sleep)
         st.success("Saved!")
         tts.speak("Health data saved", rate=speed, lang="en-US", voice_substr="Google")
 
     st.subheader("📅 Progress")
-    df = tracker.load_dataframe()
+    df = tracker.load_dataframe(username)
     if not df.empty:
         st.dataframe(df)
         st.line_chart(df.set_index("entry_date")[["weight", "steps", "sleep"]])
@@ -95,5 +95,12 @@ elif choice == "🔧 Admin Panel" and role == "admin":
     st.write("Here you could manage users, inspect logs, etc.")
 
 # ========================  FOOTER  ========================
+st.sidebar.markdown("---")
+st.sidebar.warning(
+    "⚠️ **Medical Disclaimer**\n\n"
+    "MedIntel is an AI educational prototype. "
+    "All analysis and summaries are for informational purposes only and **do not** constitute clinical advice. "
+    "Consult a licensed physician for any healthcare concerns."
+)
 st.sidebar.markdown("---")
 st.sidebar.image("assets/architecture_diagram.png", use_container_width=True)

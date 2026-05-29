@@ -1,11 +1,15 @@
 # modules/health_query_bot.py
 
 import requests
+import os
+from dotenv import load_dotenv
+
+# Load local environment variables if available
+load_dotenv()
 
 # ✅ Free model — no subscription needed
 API_URL = "https://api-inference.huggingface.co/models/google/flan-t5-base"
 
-import os
 HEADERS = {
     "Authorization": f"Bearer {os.getenv('HUGGINGFACE_API_KEY')}"
 }

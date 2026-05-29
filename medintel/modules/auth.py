@@ -8,7 +8,13 @@ import streamlit as st
 import streamlit_authenticator as stauth
 from streamlit_authenticator.utilities.hasher import Hasher
 
-CONFIG_PATH = Path(".streamlit/config.yaml")
+# Check if executing from root or inside the medintel subfolder, dynamically sharing the central configuration
+if Path(".streamlit").exists():
+    CONFIG_PATH = Path(".streamlit/config.yaml")
+elif Path("../.streamlit").exists():
+    CONFIG_PATH = Path("../.streamlit/config.yaml")
+else:
+    CONFIG_PATH = Path(".streamlit/config.yaml")
 
 
 # --------------------------------------------------------------------- #
@@ -104,7 +110,6 @@ def signup():
     username = st.text_input("Username")
     fullname = st.text_input("Full name")
     email    = st.text_input("Email")
-    role     = st.selectbox("Role", ["user", "admin"], index=0)
     pw1      = st.text_input("Password", type="password")
     pw2      = st.text_input("Confirm password", type="password")
 
@@ -119,12 +124,12 @@ def signup():
             st.error("❌ Username already exists")
             return
 
-        # Save the new user
+        # Save the new user with default 'user' role for security
         cfg["credentials"]["usernames"][username] = {
             "email":    email,
             "name":     fullname,
             "password": Hasher([pw1]).generate()[0],
-            "role":     role,
+            "role":     "user",
         }
         _save_cfg(cfg)
         st.session_state.account_created = True
